@@ -90,26 +90,31 @@ for (const file of targets) {
     console.log(`  DRIFT ${label}: provenance object differs from open-rooster-common canonical`);
   }
 
-  // 2. Any enum that is clearly an instance of a canonical vocabulary must match
-  //    it exactly. "Clearly an instance" = shares a majority of the vocabulary's
-  //    values (>=2 and >= half), so a value like "other" that many vocabularies
-  //    share does not cause false matches.
-  const enums = collectEnums(schema);
-  for (const [name, values] of Object.entries(vocabValues)) {
-    const threshold = Math.max(2, Math.ceil(values.length / 2));
-    for (const e of enums) {
+  // 2. Shared-vocabulary drift. An enum that EXACTLY equals any canonical
+  //    vocabulary is consistent (some vocabularies, e.g. contactType/linkType,
+  //    legitimately overlap, so we resolve by exact match first). An enum that
+  //    matches none exactly but strongly resembles one (>= half its values, and
+  //    >= 2) is flagged against its single best-overlapping vocabulary.
+  const vocabList = Object.entries(vocabValues);
+  for (const e of collectEnums(schema)) {
+    if (vocabList.some(([, values]) => setEq(e, values))) continue; // exact = consistent
+    let best = null;
+    for (const [name, values] of vocabList) {
       const shared = e.filter((v) => values.includes(v)).length;
-      const looksLikeThisVocab = shared >= threshold;
-      if (looksLikeThisVocab && !setEq(e, values)) {
-        problems += 1;
-        const extra = e.filter((v) => !values.includes(v));
-        const missing = values.filter((v) => !e.includes(v));
-        console.log(
-          `  DRIFT ${label}: an enum matches vocabulary "${name}" but differs` +
-            (extra.length ? ` (unexpected: ${extra.join(', ')})` : '') +
-            (missing.length ? ` (missing: ${missing.join(', ')})` : ''),
-        );
+      const threshold = Math.max(2, Math.ceil(values.length / 2));
+      if (shared >= threshold && (!best || shared > best.shared)) {
+        best = { name, values, shared };
       }
+    }
+    if (best) {
+      problems += 1;
+      const extra = e.filter((v) => !best.values.includes(v));
+      const missing = best.values.filter((v) => !e.includes(v));
+      console.log(
+        `  DRIFT ${label}: an enum resembles vocabulary "${best.name}" but differs` +
+          (extra.length ? ` (unexpected: ${extra.join(', ')})` : '') +
+          (missing.length ? ` (missing: ${missing.join(', ')})` : ''),
+      );
     }
   }
 }
