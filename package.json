@@ -1,0 +1,15 @@
+{
+  "name": "open-rooster-common",
+  "version": "0.1.0",
+  "description": "Canonical shared definitions for the open.rooster protocol family: the provenance object, shared vocabularies, and design conventions, plus a drift checker.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/open-rooster/open-rooster-common",
+  "repository": { "type": "git", "url": "https://github.com/open-rooster/open-rooster-common.git" },
+  "keywords": ["open-standard", "json-schema", "open-rooster", "provenance", "vocabularies"],
+  "files": ["schemas", "vocabularies.json", "CONVENTIONS.md"],
+  "scripts": {
+    "check-drift": "node check-drift.mjs",
+    "test": "node check-drift.mjs"
+  }
+}

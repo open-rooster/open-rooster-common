@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/open-rooster/open-rooster-common/main/schemas/provenance.schema.json",
+  "title": "Provenance (open.rooster common)",
+  "description": "Canonical definition of the shared provenance object used byte-for-byte inside both open.rooster.cv and open.rooster.jobs. The standards inline this object (they are self-contained); this file is the single source of truth that the drift checker enforces.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source"],
+  "properties": {
+    "source": {
+      "enum": ["applicant", "issuer", "employer", "platform", "inferred"]
+    },
+    "verifiedBy": {
+      "type": "string"
+    },
+    "verificationUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "lastVerifiedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$comment": "Canonical shared vocabularies for the open.rooster protocol family. Each standard (open.rooster.cv, open.rooster.jobs) inlines the enum VALUES it uses; this file is the single source of truth. `label` is a human-friendly display string; only `value` is normative. The drift checker enforces that the enum values inlined in each standard match the values here.",
+  "version": "0.1",
+  "vocabularies": {
+    "employmentType": [
+      { "value": "full_time", "label": "Full time" },
+      { "value": "part_time", "label": "Part time" },
+      { "value": "contract", "label": "Contract" },
+      { "value": "temporary", "label": "Temporary" },
+      { "value": "internship", "label": "Internship" },
+      { "value": "apprenticeship", "label": "Apprenticeship" },
+      { "value": "volunteer", "label": "Volunteer" },
+      { "value": "self_employed", "label": "Self employed" },
+      { "value": "other", "label": "Other" }
+    ],
+    "remotePreference": [
+      { "value": "onsite", "label": "Onsite" },
+      { "value": "hybrid", "label": "Hybrid" },
+      { "value": "remote", "label": "Remote" },
+      { "value": "flexible", "label": "Flexible" }
+    ],
+    "compensationPeriod": [
+      { "value": "hour", "label": "Per hour" },
+      { "value": "day", "label": "Per day" },
+      { "value": "week", "label": "Per week" },
+      { "value": "month", "label": "Per month" },
+      { "value": "year", "label": "Per year" }
+    ],
+    "provenanceSource": [
+      { "value": "applicant", "label": "Applicant" },
+      { "value": "issuer", "label": "Issuer" },
+      { "value": "employer", "label": "Employer" },
+      { "value": "platform", "label": "Platform" },
+      { "value": "inferred", "label": "Inferred" }
+    ],
+    "contactType": [
+      { "value": "email", "label": "Email" },
+      { "value": "phone", "label": "Phone" },
+      { "value": "website", "label": "Website" },
+      { "value": "portfolio", "label": "Portfolio" },
+      { "value": "professional_network", "label": "Professional network" },
+      { "value": "other", "label": "Other" }
+    ],
+    "linkType": [
+      { "value": "website", "label": "Website" },
+      { "value": "portfolio", "label": "Portfolio" },
+      { "value": "professional_network", "label": "Professional network" },
+      { "value": "publication", "label": "Publication" },
+      { "value": "project", "label": "Project" },
+      { "value": "other", "label": "Other" }
+    ],
+    "proficiency": [
+      { "value": "beginner", "label": "Beginner" },
+      { "value": "working", "label": "Working" },
+      { "value": "advanced", "label": "Advanced" },
+      { "value": "expert", "label": "Expert" }
+    ],
+    "languageProficiency": [
+      { "value": "elementary", "label": "Elementary" },
+      { "value": "limited_working", "label": "Limited working" },
+      { "value": "professional_working", "label": "Professional working" },
+      { "value": "full_professional", "label": "Full professional" },
+      { "value": "native_or_bilingual", "label": "Native or bilingual" }
+    ],
+    "travelWillingness": [
+      { "value": "none", "label": "None" },
+      { "value": "limited", "label": "Limited" },
+      { "value": "moderate", "label": "Moderate" },
+      { "value": "extensive", "label": "Extensive" }
+    ],
+    "consentPurpose": [
+      { "value": "job_application", "label": "Job application" },
+      { "value": "talent_pool", "label": "Talent pool" },
+      { "value": "referral", "label": "Referral" },
+      { "value": "profile_import", "label": "Profile import" },
+      { "value": "other", "label": "Other" }
+    ],
+    "retentionPolicy": [
+      { "value": "until_hiring_decision", "label": "Until hiring decision" },
+      { "value": "fixed_period", "label": "Fixed period" },
+      { "value": "legal_requirement", "label": "Legal requirement" },
+      { "value": "applicant_controlled", "label": "Applicant controlled" },
+      { "value": "unspecified", "label": "Unspecified" }
+    ]
+  }
+}
